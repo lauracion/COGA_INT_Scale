@@ -1,0 +1,24 @@
+                                            The final INT scale for SSAGA 2     09:24 Wednesday, December 16, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          INT_Total_Score    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        8           1       20.00             1        20.00
+                                       10           1       20.00             2        40.00
+                                       12           1       20.00             3        60.00
+                                       14           2       40.00             5       100.00
+
+                                                                        Cumulative    Cumulative
+                        INT_Total_Score_Anx    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          6           1       20.00             1        20.00
+                                          8           2       40.00             3        60.00
+                                         10           2       40.00             5       100.00
+
+                                                                        Cumulative    Cumulative
+                        INT_Total_Score_Dep    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          2           2       40.00             2        40.00
+                                          4           3       60.00             5       100.00
