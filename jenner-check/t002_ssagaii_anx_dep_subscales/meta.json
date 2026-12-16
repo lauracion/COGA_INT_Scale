@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ssagaii_anx_dep_subscales",
+  "source_file": "SSAGAII_v21_INT_Scale_Code_w_anx_dep_subscales.sas",
+  "source_blob_sha": "a32563d8cd0831c6969b5053258b0eec9e38aaca",
+  "source_commit": "601fc8907d209e004f916788cf29cfe48812e92e",
+  "notes": "SSAGAII INT scale with anxiety/depression subscales; the two E:\\ libnames point at the working directory and synthetic respondent data (40 rows) is created in autoexec.sas; scoring logic unchanged"
+}

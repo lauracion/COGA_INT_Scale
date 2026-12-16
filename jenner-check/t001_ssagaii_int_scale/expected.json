@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T09:24:20.699131Z",
+  "_captured_run_id": "r_e227f9189981440d9b4df5307ef39d26",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 40 observations read from the data set MASTER.ALLDX_SAGA2RV3.",
+    "NOTE: There were 40 observations read from the data set MASTER.ALLSSAGA2RV1.",
+    "NOTE: There were 40 observations read from the data set MASTER.ALLMASTER."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

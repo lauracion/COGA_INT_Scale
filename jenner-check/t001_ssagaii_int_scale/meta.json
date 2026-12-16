@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ssagaii_int_scale",
+  "source_file": "SSAGAII_v21_INT_Scale_Code.sas",
+  "source_blob_sha": "c18f968e3c7a0af0fe2f411fc348b09df0e4e153",
+  "source_commit": "601fc8907d209e004f916788cf29cfe48812e92e",
+  "notes": "SSAGAII INT scale scoring through the final PROC FREQ/MEANS; the two E:\\ libnames point at the working directory and synthetic respondent data (40 rows) is created in autoexec.sas; scoring logic unchanged"
+}

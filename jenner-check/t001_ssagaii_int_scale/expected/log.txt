@@ -1,0 +1,497 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the author's source libraries (E:\...\COGA data): 40 synthetic respondents,
+5             item codes drawn deterministically from the SSAGA answer codes 1, 5, 9 and missing */
+6          libname master '.';
+NOTE: Libref MASTER was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e227f9189981440d9b4df5307ef39d26
+7          libname d '.';
+NOTE: Libref D refers to the same physical library as MASTER.
+NOTE: Libref D was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e227f9189981440d9b4df5307ef39d26
+8
+9          data master.allssaga2rv1;
+10           array c{6} _temporary_ (5 1 5 . 9 5);
+11           array v{*} DM1 DM4 DM8A DM17b AL6 AL17 AG1 AG2_1 AG2_2 AG2_3 AG2_4 AG2_5 AG2a AG2c AG3A_1-AG3A_9 AG3b
+12             AG4 AG4a AG4b AG4c PN1 PN2a PN2b PN3 PN3a PN3a1 PN3b PN3b1 PN3c PN3c1 PN4_1 PN4_2 PN4_3
+13             PN4_4 PN4_5 PN4_6 PN4_7 PN4_8 PN4_9 PN4_10 PN4_11 PN4_12 PN4_13 PN5 PN6 SP1_1 SP1_2 SP1_3
+14             SP1_4 SP1_5 SP1_6 SP2 SP2a SP2b SP1CODE OC1 OC1a OC1b OC1d OC2 OC3 OC4 OC9 OC9A OC9B OC10
+15             OC11 PT1 PT1d PT2 PT3 PT4 PT5 PT6 PT8 PT9 PT10 PT11 PT12 PT13 PT14 PT16 PT17 PT18 PT19
+16             PT20 PT22 DP1 DP2 DPB12 DPB12a DPB12b DPB18 DPB14a DPB14b DPB15 DPB15f DPB16 DPB17 DPB19
+17             DPB20 DPB21 DPB22 DPB23 DP34 DP34b1 DP34b2 DP34b3 DP34b4 DP34b5 DP34b6 DP34b7 DP34b8
+18             DP34b9 dpa5b dpa5d dpa6a dpa7 dpa9 dpa10 dpb5e dpb6f dpb7a dpb9a dpa10a dpb10b dpa8a
+19             dpa25e dpb8b dpb25e SU1 SU1a SU1b SU2 SU5 SU9_1 SU9_2 SU9_3 SU9_4 SU9_5 SU9_6 DPB23a
+20             DPB23b ;
+21           do _i=1 to 40;
+22             IND_ID=1000000+_i;
+23             do _j=1 to dim(v);
+24               v{_j}=c{mod(_i*7+_j*13+_i*_j,6)+1};
+25             end;
+26             DM4=18+_i;
+27             DM8A=mod(_i,7)+1;
+28             DM17b=mod(_i,5)+1;
+29             output;
+30           end;
+31           drop _i _j;
+32         run;
+
+NOTE: The data set MASTER.ALLSSAGA2RV1 has 40 observations and 152 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+33
+34         data master.alldx_saga2rv3;
+35           array c{7} _temporary_ (1 1 5 1 . 9 1);
+36           array v{*} agd4dx pnd4dx pnd4numsx spd4dx occpd4dx ocobd4dx ptd4dx ptd4bsx ptd4csx ptd4dsx dpd4dx
+37             dpd4sx ald4abdx ald4absx ald4dpdx ald4dpsx ;
+38           do _i=1 to 40;
+39             IND_ID=1000000+_i;
+40             do _j=1 to dim(v);
+41               v{_j}=c{mod(_i*5+_j*11+_i*_j,7)+1};
+42             end;
+43             output;
+44           end;
+45           drop _i _j;
+46         run;
+
+NOTE: The data set MASTER.ALLDX_SAGA2RV3 has 40 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         data master.allmaster;
+49           do _i=1 to 40;
+50             IND_ID=1000000+_i;
+51             if mod(_i,9)=0 then saga2_dt=.; else saga2_dt=15000+_i*20;
+52             output;
+53           end;
+54           drop _i;
+55         run;
+
+NOTE: The data set MASTER.ALLMASTER has 40 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         libname master '.';
+NOTE: Libref MASTER refers to the same physical library as D.
+NOTE: Libref MASTER was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e227f9189981440d9b4df5307ef39d26
+58         libname d '.';
+NOTE: Libref D refers to the same physical library as MASTER.
+NOTE: Libref D was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e227f9189981440d9b4df5307ef39d26
+59
+60         data tmp1; set master.alldx_saga2rv3;
+61         keep ind_id agd4dx pnd4dx pnd4numsx spd4dx occpd4dx ocobd4dx ptd4dx ptd4bsx ptd4csx ptd4dsx dpd4dx dpd4sx ald4abdx ald4absx ald4dpdx ald4dpsx;run;
+
+NOTE: There were 40 observations read from the data set MASTER.ALLDX_SAGA2RV3.
+NOTE: The data set WORK.TMP1 has 40 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         * keeping the SSAGAII items needed to score the INT scale;
+64         data tmp2; set master.allssaga2rv1;
+65         	keep IND_ID DM1 DM4 DM8A DM17b AL6 AL17/* DM1 gender, 1 = male 2 = female; DM4 age; DM8A self reported race, see changes below to agree with SSAGAIV */
+66         	AG1 AG2_1-AG2_5 AG2a AG2c AG3A_1-AG3A_9 AG3b AG4 AG4a AG4b AG4c
+67         	/*Changes from SSAGAIV: AG2c added, AGp2f, AGp2h, AGp2i, and AGp2j are omitted because they are not in SSAGAII */
+68         	PN1 PN2a PN2b PN3 PN3a PN3a1 PN3b PN3b1 PN3c PN3c1 PN4_1-PN4_13 PN5 PN6
+69         	/*Changes from SSAGAIV: PNIx changes for PN1, PN5_1, PNp1f, PNp1h, PNp1i, and PNp1j are omitted because they are not in SSAGAII */
+70         	SP1_1-SP1_6 SP2 SP2a SP2b SP1CODE
+71         	/*Changes from SSAGAIV: SP1CODE replaces partially SPp1f, SPp1h, SPp1i, and SPp1j that are omitted in SSAGAII */
+72         	OC1 OC1a OC1b OC1d OC2 OC3 OC4 OC9 OC9A OC9B OC10 OC11
+73         	/*Changes from SSAGAIV: OC1D replaces partially OCp1f, OCp1h, OCp1i, and OCp1j, and OC9B replaces partially OCp9f, OCp9h, OCp9i, and OCp9j that are omitted in SSAGAII */
+74         	PT1 PT1d PT2-PT6 PT8-PT14 PT16-PT20 PT22
+75         	/*Changes from SSAGAIV: PT1a1-PT1a20 removed, PT1 and PT1d added instead, PT2 is added, PT7 is deleted, PT8 is added, PT11a and PT15 is removed, PT16 is added, PT20 and PT21 are removed. Most of these changes are due to change in coding
+76         	  the same questions between SSAGAIV and SSAGAII. PT22 replaces partially PTp23f, PTp23h, PTp23i, and PTp23j that are omitted in SSAGAII */
+77         	DP1 DP2 DPB12 DPB12a DPB12b DPB18 DPB14a DPB14b DPB15 DPB15f DPB16 DPB17 DPB19 DPB20 DPB21 DPB22 DPB23
+78         	DP34 DP34b1 DP34b2 DP34b3 DP34b4 DP34b5 DP34b6 DP34b7 DP34b8 DP34b9
+79         	/*Changes from SSAGAIV: except for DP1 and DP2, the rest of the variables are different between SSAGAIV and SSAGAII. */
+80         	/* for DIRTY */ dpa5b dpa5d dpa6a dpa7 dpa9 dpa10 dpb5e dpb6f dpb7a dpb9a dpa10a dpb10b dpa8a dpa25e dpb8b dpb25e
+81         	SU1 SU1a SU1b SU2 SU5 SU9_1--SU9_6 DPB23a DPB23b;
+82         	if DM8A in (4 5) then DM8A=4;
+83         	else if DM8A in (6 7) then DM8A=5;
+84         	else if DM8A = . then DM8A=.;
+85         	else DM8A=1;
+86         run;
+
+NOTE: There were 40 observations read from the data set MASTER.ALLSSAGA2RV1.
+NOTE: The data set WORK.TMP2 has 40 observations and 152 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+87
+88         data tmp3; set master.allmaster; keep ind_id saga2_dt;run;
+
+NOTE: There were 40 observations read from the data set MASTER.ALLMASTER.
+NOTE: The data set WORK.TMP3 has 40 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         proc sort data=tmp1;by ind_id;
+91         proc sort data=tmp2;by ind_id;
+NOTE: There were 40 observations read from the data set WORK.TMP1.
+NOTE: The data set WORK.TMP1 has 40 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92         proc sort data=tmp3;by ind_id;
+NOTE: There were 40 observations read from the data set WORK.TMP2.
+NOTE: The data set WORK.TMP2 has 40 observations and 152 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+93         * merging all needed information to calculate the INT scale items and score;
+94         data d.v21_int_ssaga23; merge tmp3 tmp2 tmp1; by ind_id;run;
+NOTE: There were 40 observations read from the data set WORK.TMP3.
+NOTE: The data set WORK.TMP3 has 40 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.TMP3.
+NOTE: There were 40 observations read from the data set WORK.TMP2.
+NOTE: There were 40 observations read from the data set WORK.TMP1.
+NOTE: The data set D.V21_INT_SSAGA23 has 40 observations and 169 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+95
+96         * generating INT Scale Score for SSAGA-II adults;
+97         data d.v21_int_ssaga23;
+98         	set d.v21_int_ssaga23;
+99
+100        	**************;
+101        	* Agoraphobia ;
+102        	**************;
+103
+104        	if AG2_1=1 & AG2_2=1 & AG2_3=1 & AG2_4=1 & AG2_5=1 & AG2a=1 then AG_ko1=1;
+105        	else if AG2_1=. | AG2_2=. | AG2_3=. | AG2_4=. | AG2_5=. | AG2a=. | AG2_1=9 | AG2_2=9 | AG2_3=9 | AG2_4=9 | AG2_5=9 | AG2a=9 then AG_ko1=.;
+106        	else AG_ko1=0;
+107
+108        	if AG1=5 & (AG_ko1^=1) & AG2c notin (3,4) then INT1_1=1;
+109        	else if AG1=. or AG1=9 then INT1_1=.;
+110        	else INT1_1=0;
+111
+112        	if AG3A_1=5 | AG3A_2=5 | AG3A_3=5 | AG3A_4=5 | AG3A_5=5 | AG3A_6=5 | AG3A_7=5 | AG3A_8=5 | AG3A_9=5 | AG3b=5 | AG4=5 | AG4a=5 | AG4b=5 | AG4c=5 then INT1_2=1;
+113        	else if AG1=. or AG1=9 then INT1_2=.;
+114        	else INT1_2=0;
+115
+116        	* 0-3 score;
+117        	if agd4dx=5 then INT1=3;
+118        	else if agd4dx=. or agd4dx=9 then INT1=.;
+119        	else if INT1_1=1 and INT1_2=1 then INT1=2;
+120        	else if INT1_1=1 or INT1_2=1 then INT1=1;
+121        	else if INT1_1=0 and INT1_2=0 then INT1=0;
+122        	else INT1=.;
+123
+124        	*****************;
+125        	* Panic Disorder ;
+126        	*****************;
+127
+128        	if PN1=5 & (PN2a=5 | PN2b=5 | PN5>1) then INT2_1=1;
+129        	else if PN1=. or PN1=9 then INT2_1=.;
+130        	else INT2_1=0;
+131
+132        	PN4_cnt=0;
+133        	array PN4 (13) PN4_1-PN4_13;
+134        	do i=1 to 13;
+135        		if PN4(i)=5 then PN4_cnt+1;
+136        	end;
+137        	if PN4_cnt>3 & PN6=5 then INT2_2=1;
+138        	else if PN1=. then INT2_2=.;
+139        	else INT2_2=0;
+140
+141        	if PN3=5 | (PN3a=5 & PN3a1=5) | (PN3b=5 & PN3b1=5) | (PN3c=5 & PN3c1=5) then INT2_3=1;
+142        	else if PN1=. or PN1=9 then INT2_3=.;
+143        	else INT2_3=0;
+144
+145        	* 0-3 score;
+146        	INT2_1cnt=0;
+147        	INT2_0cnt=0;
+148        	array INT2_ary INT2_1 INT2_2 INT2_3;
+149        	do i=1 to 3;
+150        		if INT2_ary(i)=1 then INT2_1cnt+1;
+151        		else if INT2_ary(i)=0 then INT2_0cnt+1;
+152        	end;
+153        	if pnd4dx=5 then INT2=3;
+154        	else if pnd4dx=. or pnd4dx=9 then INT2=.;
+155        	else if INT2_1cnt>1 then INT2=2;
+156        	else if INT2_1cnt=1 then INT2=1;
+157        	else if INT2_0cnt=3 then INT2=0;
+158        	else INT2=.;
+159
+160        	****************;
+161        	* Social Phobia ;
+162        	****************;
+163
+164        	if (SP1_1=5 | SP1_2=5 | SP1_3=5 | SP1_4=5 | SP1_5=5 | SP1_6=5) and SP1CODE notin (3,4) then INT3_1=1;
+165        	else if (SP1_1=. or SP1_1=9) & (SP1_2=. or SP1_2=9) & (SP1_3=. or SP1_3=9) & (SP1_4=. or SP1_4=9) & (SP1_5=. or SP1_5=9) & (SP1_6=. or SP1_6=9) then INT3_1=.;
+166        	else INT3_1=0;
+167
+168        	if SP2=5 then INT3_2=1;
+169        	else if (SP1_1=. or SP1_1=9) & (SP1_2=. or SP1_2=9) & (SP1_3=. or SP1_3=9) & (SP1_4=. or SP1_4=9) & (SP1_5=. or SP1_5=9) & (SP1_6=. or SP1_6=9) then INT3_2=.;
+170        	else INT3_2=0;
+171
+172        	if SP2a=5 | SP2b=5 then INT3_3=1;
+173        	else if (SP1_1=. or SP1_1=9) & (SP1_2=. or SP1_2=9) & (SP1_3=. or SP1_3=9) & (SP1_4=. or SP1_4=9) & (SP1_5=. or SP1_5=9) & (SP1_6=. or SP1_6=9) then INT3_3=.;
+174        	else INT3_3=0;
+175
+176        	* 0-3 score;
+177        	INT3_1cnt=0;
+178        	INT3_0cnt=0;
+179        	array INT3_ary INT3_1 INT3_2 INT3_3;
+180        	do i=1 to 3;
+181        		if INT3_ary(i)=1 then INT3_1cnt+1;
+182        		else if INT3_ary(i)=0 then INT3_0cnt+1;
+183        	end;
+184        	if spd4dx=5 then INT3=3;
+185        	else if spd4dx=. or spd4dx=9 then INT3=.;
+186        	else if INT3_1cnt>1 then INT3=2;
+187        	else if INT3_1cnt=1 then INT3=1;
+188        	else if INT3_0cnt=3 then INT3=0;
+189        	else INT3=.;
+190
+191        	**************************************;
+192        	* OCD (Obsessive-Compulsive Disorder) ;
+193        	**************************************;
+194
+195        	if OC1=5 & OC1a^=5 & OC1b^=5 & OC1d notin (3,4) & OC2=5 & OC3=5 then INT4_1=1;
+196        	else if OC1=. or OC1=9 then INT4_1=.;
+197        	else INT4_1=0;
+198
+199        	if OC9=5 & (OC9A=5 | OC10=5) & OC9b notin (3,4) then INT4_2=1;
+200        	else if OC9=. or OC9=9 then INT4_2=.;
+201        	else INT4_2=0;
+202
+203        	if OC4=5 | OC11=5 then INT4_3=1;
+204        	else if OC1=. | OC1=9 | OC9=. | OC9=9 then INT4_3=.;
+205        	else INT4_3=0;
+206
+207        	* 0-3 score;
+208        	INT4_1cnt=0;
+209        	INT4_0cnt=0;
+210        	array INT4_ary INT4_1-INT4_3;
+211        	do i=1 to 3;
+212        		if INT4_ary(i)=1 then INT4_1cnt+1;
+213        		else if INT4_ary(i)=0 then INT4_0cnt+1;
+214        	end;
+215        	if OCcpD4dx=5 or OCobD4dx=5 then INT4=3;
+216        	else if (OCcpD4dx=. | OCCPD4dx=9) & (OCobD4dx=. | OCobD4dx=9) then INT4=.;
+217        	else if INT4_1cnt>1 then INT4=2;
+218        	else if INT4_1cnt>0 then INT4=1;
+219        	else if INT4_0cnt=3 then INT4=0;
+220        	else INT4=.;
+221
+222        	****************************************;
+223        	* PTSD (Post Traumatic Stress Disorder) ;
+224        	****************************************;
+225
+226        	if PT1=1 | (PT1=5 & PT1d=1) then INT5_1=0;
+227        	else if (PT2=5 | PT3=5 | PT4=5 | PT5=5 | PT6=5) & PT22^=3 then INT5_1=1;
+228        	else if ((PT1=. | PT1=9) & (PT1d=. | PT1d=9)) | ((PT2=. | PT2=9) & (PT3=. | PT3=9) & (PT4=. | PT4=9) & (PT5=. | PT5=9) & (PT6=. | PT6=9)) then INT5_1=.;
+229        	else INT5_1=0;
+230
+231        	if PT2=1 & PT3=1 & PT4=1 & PT5=1 & PT6=1 then oneINT5_1=1;
+232
+233        	if (PT8=. | PT8=9) & (PT9=. | PT9=9) & (PT10=. | PT10=9) & (PT11=. | PT11=9) & (PT12=. | PT12=9) & (PT13=. | PT13=9) & (PT14=. | PT14=9) then sumINT5_2=.;
+234        	else sumINT5_2=sum(PT8=5, PT9=5, PT10=5, PT11=5, PT12=5, PT13=5, PT14=5);
+235
+236        	if PT1=1 | (PT1=5 & PT1d=1) | oneINT5_1=1  then INT5_2=0;
+237        	else if sumINT5_2 > 2 & PT22^=3 then INT5_2=1;
+238        	else if sumINT5_2=. then INT5_2=.;
+239        	else INT5_2=0;
+240
+241        	if (PT16=. | PT16=9) & (PT17=. | PT17=9) & (PT18=. | PT18=9) & (PT19=. | PT19=9) & (PT20=. | PT20=9) then sumINT5_3=.;
+242        	else sumINT5_3=sum(PT16=5, PT17=5, PT18=5, PT19=5, PT20=5);
+243
+244        	if PT1=1 | (PT1=5 & PT1d=1) | oneINT5_1=1 | sumINT5_2 in (0,1,2) then INT5_3=0;
+245        	else if sumINT5_3 > 1 & PT22^=3 then INT5_3=1;
+246        	else if sumINT5_3=. then INT5_3=.;
+247        	else INT5_3=0;
+248
+249        	* 0-3 score;
+250        	INT5_1cnt=0;
+251        	INT5_0cnt=0;
+252        	array INT5_ary INT5_1 INT5_2 INT5_3;
+253        	do i=1 to 3;
+254        		if INT5_ary(i)=1 then INT5_1cnt+1;
+255        		else if INT5_ary(i)=0 then INT5_0cnt+1;
+256        	end;
+257        	if ptd4dx=5 then INT5=3;
+258        	else if ptd4dx=. or ptd4dx=9 then INT5=.;
+259        	else if INT5_1cnt>1 then INT5=2;
+260        	else if INT5_1cnt=1 then INT5=1;
+261        	else if INT5_0cnt=3 then INT5=0;
+262        	else INT5=.;
+263
+264        	*********************************;
+265        	* MDE (Major Depression Episode) ;
+266        	*********************************;
+267
+268        	/* start of code modified from dpd4s2rv3.docs for SSAGAII */
+269
+270        	/*      drinks + drugs + medication + illness + postpartum 	              */
+271        	if (dpa5b=5 | dpa5d=5 | dpa6a=5 | dpa7=5 | dpa9=5 |dpa10a=5) and
+272        	   (dpb5e=1 | dpb6f=1 | dpb7a=1 | dpb9a=1 | dpb10b=1)
+273        	then ddmip=1; else ddmip=0;
+274
+275        	/********        bereavement                                            ***/
+276        	if (dpa8a=5) and (dpa25e lt 9)  then bereavement=1; else bereavement=0;
+277
+278        	/********        all possible causes together                           ***/
+279            if (dpb8b=1) and (dpb25e lt 9) then alltogether=1; else alltogether=0;
+280
+281        	/* end of code modified from dpd4s2rv3.docs for SSAGAII  */
+282
+283        	DIRTY=sum(of ddmip, bereavement, alltogether);
+284
+285        	if (DP1=. or DP1=9) & (DP2=. or DP2=9) then
+286        		do;
+287        			INT6_1=.;INT6_2=.;INT6_3=.;INT6_4=.;INT6_5=.;INT6_6=.;INT6_7=.;INT6_8=.;
+288        		end;
+289        	else if DIRTY = 0 then
+290        			do;
+291        				if DPB12=5 | DPB12a=5 | DPB12b=5 | DPB18=5 then INT6_1=1; else INT6_1=0;
+292        				if DPB14a=5 | DPB14b=5 then INT6_2=1; else INT6_2=0;
+293        				if DPB15=5 | DPB15f=5 then INT6_3=1; else INT6_3=0;
+294        				if DPB16=5 | DPB17=5 then INT6_4=1; else INT6_4=0;
+295        				if DPB19=5 then INT6_5=1; else INT6_5=0;
+296        				if DPB20=5 | DPB21=5 then INT6_6=1; else INT6_6=0;
+297        				if DPB22=5 then INT6_7=1; else INT6_7=0;
+298        				if DPB23=5 then INT6_8=1; else INT6_8=0;
+299        			end;
+300        	else if DP34=5 then
+301        			do;
+302        				if DP34b1=5 | DP34b2=5 then INT6_1=1; else INT6_1=0;
+303        				if DP34b3=5 then INT6_2=1; else INT6_2=0;
+304        				if DP34b4=5 then INT6_3=1; else INT6_3=0;
+305        				if DP34b5=5 then INT6_4=1; else INT6_4=0;
+306        				if DP34b6=5 then INT6_5=1;	else INT6_5=0;
+307        				if DP34b7=5 then INT6_6=1; else INT6_6=0;
+308        				if DP34b8=5 then INT6_7=1; else INT6_7=0;
+309        				if DP34b9=5 then INT6_8=1; else INT6_8=0;
+310        			end;
+311        	else do;
+312        			INT6_1=0;INT6_2=0;INT6_3=0;INT6_4=0;INT6_5=0;INT6_6=0;INT6_7=0;INT6_8=0;
+313        		 end;
+314
+315        	* 0-3 score;
+316        	INT6_1cnt=0;
+317        	INT6_0cnt=0;
+318        	array INT6_ary INT6_1-INT6_8;
+319        	do i=1 to 8;
+320        		if INT6_ary(i)=1 then INT6_1cnt+1;
+321        		else if INT6_ary(i)=0 then INT6_0cnt+1;
+322        	end;
+323        	if dpd4dx=5 then INT6=3;
+324        	else if dpd4dx=. or dpd4dx=9 then INT6=.;
+325        	else if INT6_1cnt>4	then INT6=2;
+326        	else if INT6_1cnt>0 then INT6=1;
+327        	else if INT6_0cnt=8 then INT6=0;
+328        	else INT6=.;
+329
+330        	**************;
+331        	* Suicidality ;
+332        	**************;
+333
+334        	if SU1a = 5 then INT7_1 = 1;
+335        	else if (SU1=. or SU1=.K or SU1=9) then INT7_1 = .;
+336        	else INT7_1 = 0;
+337
+338        	if SU1b=5 or DPB23a=5 then INT7_2=1;
+339        	else if (SU1=. or SU1=.K or SU1=9) then INT7_2 = .;
+340        	else INT7_2 = 0;
+341
+342        	if (DPB23b=5 or SU2=5) & SU5=5 & (SU9_1=5 & SU9_2=1 & SU9_3=1 & SU9_4=1 & SU9_5=1 & SU9_6=1) then INT7_3=1;
+343        	else if ((DPB23b=. | DPB23b=9) & (SU2=. | SU2=9)) | (SU5=. | SU5=9) | (SU9_1=. | SU9_1=.) |
+344        		    (SU9_2=. | SU9_2=.) | (SU9_3=. | SU9_3=.) | (SU9_4=. | SU9_4=.) | (SU9_5=. | SU9_5=.) | (SU9_6=. | SU9_6=.) then INT7_3=.;
+345
+346        	* 0-3 score;
+347        	if INT7_3=1 then INT7=3;
+348        	else if INT7_1=1 and INT7_2=1 then INT7=2;
+349        	else if INT7_1=1 or INT7_2=1 then INT7=1;
+350        	else if INT7_1=0 and INT7_2=0 then INT7=0;
+351        	else INT7=.;
+352
+353        	***************;
+354        	* All together ;
+355        	***************;
+356        	* calculating the total score using listwise deletion, do not want to have total score for subjects that have at least one of the items missing;
+357        	if nmiss(of INT1-INT7)=0 then INT_Total_Score= sum(of INT1-INT7);
+358        	else INT_Total_Score=.;
+359        *	if INT_Total_Score=. then delete;
+360        	INT_unusable = (missing(INT1)+missing(INT2)+missing(INT3)+missing(INT4)+missing(INT5)+
+361                            missing(INT6)+missing(INT7))*100/7;
+362        run;
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      7 at 276:27   7 at 279:30
+
+NOTE: There were 40 observations read from the data set D.V21_INT_SSAGA23.
+NOTE: The data set D.V21_INT_SSAGA23 has 40 observations and 223 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+363
+364        proc freq data=d.v21_int_ssaga23; where saga2_dt ne . and
+365        	(ind_id < 29000000 or (ind_id > 29999999 and ind_id < 49000000) or
+366        	 (ind_id > 49999999 and ind_id < 59000000) or (ind_id > 59999999 and ind_id < 79000000)); * excluding IRPG subjects;
+367        	title 'The final INT scale for SSAGA 2';
+368        	table INT_Total_Score INT_unusable / missprint;
+369        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+370
+371        proc means data=d.v21_int_ssaga23 min max n mean std; where saga2_dt ne . and INT_Total_Score = .
+372        and (ind_id < 29000000 or (ind_id > 29999999 and ind_id < 49000000) or
+373        	 (ind_id > 49999999 and ind_id < 59000000) or (ind_id > 59999999 and ind_id < 79000000));
+374        var saga2_dt ind_id;
+375        proc means data=d.v21_int_ssaga23 min max n mean std; where saga2_dt ne . and INT_Total_Score ne .
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+376        and (ind_id < 29000000 or (ind_id > 29999999 and ind_id < 49000000) or
+377        	 (ind_id > 49999999 and ind_id < 59000000) or (ind_id > 59999999 and ind_id < 79000000));
+378        var saga2_dt ind_id; run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
